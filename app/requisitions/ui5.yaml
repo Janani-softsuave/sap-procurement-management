@@ -1,0 +1,19 @@
+specVersion: "4.0"
+metadata:
+  name: procurement.requisitions
+type: application
+resources:
+  configuration:
+    paths:
+      webapp: webapp
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+  customTasks:
+    - name: ui5-task-zipper
+      afterTask: generateCachebusterInfo
+      configuration:
+        archiveName: procurementrequisitions
+        additionalFiles:
+          - xs-app.json

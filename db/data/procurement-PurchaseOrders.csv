@@ -1,0 +1,2 @@
+ID,number,requisition_ID,vendor_ID,status_code,orderDate,currency_code,totalAmount,createdBy,createdAt
+d0000000-0000-4000-8000-000000000001,PO-000001,a0000000-0000-4000-8000-000000000003,7f1c2a10-1b2d-4c3e-8a11-000000000002,OPEN,2026-10-30,EUR,1920.00,carol,2026-10-30T13:15:00Z

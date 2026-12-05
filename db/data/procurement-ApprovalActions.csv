@@ -1,0 +1,6 @@
+code,name,descr,criticality
+SUBMIT,Submitted,Sent for approval,2
+APPROVE,Approved,Approved by manager,3
+REJECT,Rejected,Rejected by manager,1
+CANCEL,Cancelled,Cancelled by requester,1
+ORDER,Ordered,Purchase orders created,3

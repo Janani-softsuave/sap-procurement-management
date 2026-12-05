@@ -1,0 +1,5 @@
+ID,name,costCenter,manager,annualBudget,committedAmount,currency_code
+IT,Information Technology,CC1000,bob,250000.00,0,EUR
+OPS,Operations,CC2000,bob,180000.00,2460.00,EUR
+FIN,Finance,CC3000,bob,90000.00,1920.00,EUR
+HR,Human Resources,CC4000,bob,60000.00,0,EUR
