@@ -1,0 +1,101 @@
+_schema-version: 3.3.0
+ID: sap-procurement-management
+version: 1.0.0
+description: Procurement and purchase requisition management
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: procurement-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+      readiness-health-check-type: http
+      readiness-health-check-http-endpoint: /health
+    build-parameters:
+      builder: npm
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: procurement-auth
+      - name: procurement-db
+
+  - name: procurement-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: procurement-db
+
+  - name: procurement-requisitions
+    type: html5
+    path: app/requisitions
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms: []
+
+  - name: procurement-dashboard
+    type: html5
+    path: app/dashboard
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms: []
+
+  - name: procurement-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: procurement-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: gen/app
+      requires:
+        - name: procurement-requisitions
+          artifacts:
+            - procurementrequisitions.zip
+          target-path: gen/app
+        - name: procurement-dashboard
+          artifacts:
+            - procurementdashboard.zip
+          target-path: gen/app
+
+resources:
+  - name: procurement-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: sap-procurement-management-${org}-${space}
+        tenant-mode: dedicated
+
+  - name: procurement-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: procurement-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host

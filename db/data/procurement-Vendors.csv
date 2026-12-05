@@ -1,0 +1,5 @@
+ID,vendorNumber,name,country_code,email,phone,rating,riskScore,paymentTerms,status_code
+7f1c2a10-1b2d-4c3e-8a11-000000000001,V1001,Northwind Technology GmbH,DE,sales@northwind.example,+49 30 555 0101,4.6,22.50,Net 30,ACTIVE
+7f1c2a10-1b2d-4c3e-8a11-000000000002,V1002,Contoso Office Supplies,FR,orders@contoso.example,+33 1 555 0102,4.1,35.00,Net 45,ACTIVE
+7f1c2a10-1b2d-4c3e-8a11-000000000003,V1003,Fabrikam Facility Services,ES,service@fabrikam.example,+34 91 555 0103,3.8,48.75,Net 30,ACTIVE
+7f1c2a10-1b2d-4c3e-8a11-000000000004,V1004,Initech Trading,IN,trade@initech.example,+91 44 5550 0104,2.9,78.25,Net 60,BLOCKED

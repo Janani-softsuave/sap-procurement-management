@@ -1,0 +1,134 @@
+<mvc:View
+    controllerName="procurement.dashboard.controller.Dashboard"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="dashboardPage" showHeader="false" enableScrolling="true" class="procDashboard">
+        <content>
+            <FlexBox class="procHero" alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
+                <VBox class="procHeroText">
+                    <Title text="{i18n>heroTitle}" level="H1" titleStyle="H1" class="procHeroTitle" />
+                    <Text text="{i18n>heroSubtitle}" class="procHeroSubtitle" />
+                </VBox>
+                <HBox class="procHeroActions" alignItems="Center" wrap="Wrap">
+                    <Select
+                        id="languageSelect"
+                        class="procControl"
+                        selectedKey="{view>/language}"
+                        change=".onLanguageChange"
+                        width="9rem">
+                        <core:Item key="en" text="English" />
+                        <core:Item key="de" text="Deutsch" />
+                        <core:Item key="fr" text="Français" />
+                        <core:Item key="es" text="Español" />
+                    </Select>
+                    <SegmentedButton
+                        id="themeSwitch"
+                        class="procControl"
+                        selectedKey="{view>/theme}"
+                        selectionChange=".onThemeChange">
+                        <items>
+                            <SegmentedButtonItem key="sap_horizon" icon="sap-icon://light-mode" tooltip="{i18n>themeLight}" />
+                            <SegmentedButtonItem key="sap_horizon_dark" icon="sap-icon://dark-mode" tooltip="{i18n>themeDark}" />
+                            <SegmentedButtonItem key="sap_horizon_hcw" icon="sap-icon://accessibility" tooltip="{i18n>themeContrast}" />
+                        </items>
+                    </SegmentedButton>
+                </HBox>
+            </FlexBox>
+
+            <FlexBox
+                class="procKpiRow"
+                wrap="Wrap"
+                binding="{/DashboardKPIs('ALL')}">
+                <GenericTile class="procTile procTileTotal" header="{i18n>kpiTotal}" subheader="{i18n>kpiTotalHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent value="{total}" icon="sap-icon://documents" withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="procTile procTilePending" header="{i18n>kpiPending}" subheader="{i18n>kpiPendingHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent value="{pendingApproval}" icon="sap-icon://pending" valueColor="Critical" withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="procTile procTileApproved" header="{i18n>kpiApproved}" subheader="{i18n>kpiApprovedHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent value="{approved}" icon="sap-icon://accept" valueColor="Good" withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="procTile procTileOrdered" header="{i18n>kpiOrdered}" subheader="{i18n>kpiOrderedHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent value="{ordered}" icon="sap-icon://shipping-status" valueColor="Good" withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="procTile procTileRejected" header="{i18n>kpiRejected}" subheader="{i18n>kpiRejectedHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent value="{rejected}" icon="sap-icon://decline" valueColor="Error" withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+                <GenericTile class="procTile procTileValue" header="{i18n>kpiValue}" subheader="{i18n>kpiValueHint}" press=".onOpenRequisitions">
+                    <TileContent>
+                        <NumericContent
+                            value="{path: 'committedValue', formatter: '.formatter.compactAmount'}"
+                            icon="sap-icon://money-bills"
+                            withMargin="false" />
+                    </TileContent>
+                </GenericTile>
+            </FlexBox>
+
+            <FlexBox class="procPanels" wrap="Wrap" alignItems="Start">
+                <VBox class="procCard procCardStatus">
+                    <Title text="{i18n>statusTitle}" level="H3" titleStyle="H4" class="procCardTitle" />
+                    <Text text="{i18n>statusSubtitle}" class="procCardSubtitle" />
+                    <List
+                        items="{path: '/RequisitionsByStatus', sorter: {path: 'requisitions', descending: true}}"
+                        noDataText="{i18n>noData}"
+                        showSeparators="None"
+                        backgroundDesign="Transparent">
+                        <CustomListItem class="procListItem">
+                            <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="procRow">
+                                <VBox>
+                                    <ObjectStatus
+                                        text="{statusText}"
+                                        inverted="true"
+                                        state="{= ${criticality} === 3 ? 'Success' : ${criticality} === 2 ? 'Warning' : ${criticality} === 1 ? 'Error' : 'None'}" />
+                                    <Text text="{path: 'amount', formatter: '.formatter.amount'}" class="procMuted" />
+                                </VBox>
+                                <ObjectNumber number="{requisitions}" emphasized="true" class="procCount" />
+                            </FlexBox>
+                        </CustomListItem>
+                    </List>
+                </VBox>
+
+                <VBox class="procCard procCardBudget">
+                    <Title text="{i18n>budgetTitle}" level="H3" titleStyle="H4" class="procCardTitle" />
+                    <Text text="{i18n>budgetSubtitle}" class="procCardSubtitle" />
+                    <List
+                        items="{path: '/DepartmentBudgets', sorter: {path: 'utilization', descending: true}}"
+                        noDataText="{i18n>noData}"
+                        showSeparators="None"
+                        backgroundDesign="Transparent">
+                        <CustomListItem class="procListItem">
+                            <VBox class="procRow">
+                                <FlexBox justifyContent="SpaceBetween" alignItems="Center">
+                                    <Text text="{name}" class="procDepartment" />
+                                    <Text text="{path: 'committedAmount', formatter: '.formatter.amount'} / {path: 'annualBudget', formatter: '.formatter.amount'}" class="procMuted" />
+                                </FlexBox>
+                                <ProgressIndicator
+                                    class="procProgress"
+                                    percentValue="{utilization}"
+                                    displayValue="{path: 'utilization', formatter: '.formatter.percent'}"
+                                    showValue="true"
+                                    state="{= ${utilization} > 85 ? 'Error' : ${utilization} > 60 ? 'Warning' : 'Success'}" />
+                            </VBox>
+                        </CustomListItem>
+                    </List>
+                </VBox>
+            </FlexBox>
+
+            <FlexBox class="procFooter" justifyContent="Center">
+                <Button text="{i18n>openRequisitions}" icon="sap-icon://cart-approval" type="Emphasized" press=".onOpenRequisitions" />
+            </FlexBox>
+        </content>
+    </Page>
+</mvc:View>

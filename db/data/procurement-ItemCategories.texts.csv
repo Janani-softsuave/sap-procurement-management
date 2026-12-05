@@ -1,0 +1,13 @@
+locale,code,name,descr
+de,IT,IT-Ausstattung,Computer und Peripherie
+de,OFFICE,Buerobedarf,Schreibwaren und Moebel
+de,FACILITY,Gebaeude,Wartung und Gebaeudebedarf
+de,SERVICE,Dienstleistungen,Externe Dienstleistungen
+fr,IT,Equipement informatique,Ordinateurs et peripheriques
+fr,OFFICE,Fournitures de bureau,Papeterie et mobilier
+fr,FACILITY,Installations,Maintenance et installations
+fr,SERVICE,Services,Services externes
+es,IT,Equipo informatico,Ordenadores y perifericos
+es,OFFICE,Material de oficina,Papeleria y mobiliario
+es,FACILITY,Instalaciones,Mantenimiento e instalaciones
+es,SERVICE,Servicios,Servicios externos

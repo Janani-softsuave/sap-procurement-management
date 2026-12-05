@@ -1,0 +1,7 @@
+code,name,descr,criticality
+NEW,New,Requisition is being prepared,0
+SUBMITTED,Pending Approval,Waiting for manager approval,2
+APPROVED,Approved,Approved and budget committed,3
+REJECTED,Rejected,Rejected by the approver,1
+ORDERED,Ordered,Purchase orders created,3
+CANCELLED,Cancelled,Cancelled by the requester,1
