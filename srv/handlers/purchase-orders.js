@@ -2,8 +2,10 @@ const cds = require('@sap/cds');
 const { Status, Action } = require('../lib/constants');
 const { keyOf } = require('../lib/keys');
 const { nextNumber } = require('../lib/numbering');
-const { sumItems, toNumber } = require('../lib/totals');
+const { sumItems } = require('../lib/totals');
 const history = require('../lib/history');
+const vendors = require('../lib/vendors');
+const status = require('../lib/status');
 
 module.exports = (srv) => {
     const { Requisitions } = srv.entities;
@@ -16,11 +18,17 @@ module.exports = (srv) => {
             req.reject(409, 'INVALID_TRANSITION', [requisition.status_code]);
         }
 
+        const claimed = await status.move(requisition.ID, Status.APPROVED, Status.ORDERED);
+        if (!claimed) req.reject(409, 'INVALID_TRANSITION', [Status.ORDERED]);
+
         const items = await SELECT.from(db.RequisitionItems)
             .where({ requisition_ID: requisition.ID })
             .orderBy('position');
 
         if (items.some((item) => !item.vendor_ID)) req.reject(400, 'VENDOR_REQUIRED');
+
+        const [blocked] = await vendors.blockedAmong(items.map((item) => item.vendor_ID));
+        if (blocked) req.reject(422, 'VENDOR_BLOCKED', [blocked.name]);
 
         const byVendor = items.reduce((groups, item) => {
             (groups[item.vendor_ID] = groups[item.vendor_ID] || []).push(item);
@@ -42,14 +50,13 @@ module.exports = (srv) => {
                 items: vendorItems.map((item, index) => ({
                     position: (index + 1) * 10,
                     description: item.description,
-                    quantity: toNumber(item.quantity),
+                    quantity: item.quantity,
                     unit: item.unit,
-                    unitPrice: toNumber(item.unitPrice)
+                    unitPrice: item.unitPrice
                 }))
             });
         }
 
-        await UPDATE(db.Requisitions).set({ status_code: Status.ORDERED }).where({ ID: requisition.ID });
         await history.record(requisition.ID, Action.ORDER, req.user.id, requisition.status_code, Status.ORDERED);
 
         return srv.read(Requisitions, requisition.ID);

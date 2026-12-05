@@ -156,12 +156,12 @@ annotate service.Requisitions with {
         }
     );
     status   @(
-        Common.Text                : statusText,
+        Common.Text                : status.name,
         Common.TextArrangement     : #TextOnly,
         Common.ValueListWithFixedValues
     );
     priority @(
-        Common.Text                : priorityText,
+        Common.Text                : priority.name,
         Common.TextArrangement     : #TextOnly,
         Common.ValueListWithFixedValues
     );
@@ -240,8 +240,18 @@ annotate service.ApprovalHistory with @(
         { $Type : 'UI.DataField', Value : createdAt,   ![@UI.Importance] : #High },
         { $Type : 'UI.DataField', Value : action_code, ![@UI.Importance] : #High },
         { $Type : 'UI.DataField', Value : actor,       ![@UI.Importance] : #High },
-        { $Type : 'UI.DataField', Value : fromStatus,  ![@UI.Importance] : #Low },
-        { $Type : 'UI.DataField', Value : toStatus,    ![@UI.Importance] : #Low },
+        {
+            $Type                 : 'UI.DataField',
+            Value                 : fromStatus,
+            ![@UI.Importance]     : #Low,
+            ![@HTML5.CssDefaults] : { $Type : 'HTML5.CssDefaultsType', width : '9rem' }
+        },
+        {
+            $Type                 : 'UI.DataField',
+            Value                 : toStatus,
+            ![@UI.Importance]     : #Low,
+            ![@HTML5.CssDefaults] : { $Type : 'HTML5.CssDefaultsType', width : '9rem' }
+        },
         { $Type : 'UI.DataField', Value : comment,     ![@UI.Importance] : #Medium }
     ]
 );
@@ -249,6 +259,14 @@ annotate service.ApprovalHistory with @(
 annotate service.ApprovalHistory with {
     action @(
         Common.Text            : action.name,
+        Common.TextArrangement : #TextOnly
+    );
+    fromStatus @(
+        Common.Text            : fromState.name,
+        Common.TextArrangement : #TextOnly
+    );
+    toStatus @(
+        Common.Text            : toState.name,
         Common.TextArrangement : #TextOnly
     );
 };
@@ -278,4 +296,57 @@ annotate service.PurchaseOrders with {
         Common.Text            : status.name,
         Common.TextArrangement : #TextOnly
     );
+};
+
+annotate service.Requisitions with @(
+    Common.SideEffects #Department : {
+        SourceProperties : [department_ID],
+        TargetProperties : ['currency_code', 'departmentName']
+    },
+    Common.SideEffects #Items : {
+        SourceEntities   : [items],
+        TargetProperties : ['totalAmount']
+    }
+);
+
+annotate service.RequisitionItems with @(
+    Common.SideEffects #CatalogItem : {
+        SourceProperties : [catalogItem_ID],
+        TargetProperties : [
+            'description',
+            'category_code',
+            'unit',
+            'unitPrice',
+            'netAmount',
+            'vendor_ID',
+            'requisition/totalAmount'
+        ]
+    },
+    Common.SideEffects #Amounts : {
+        SourceProperties : [quantity, unitPrice],
+        TargetProperties : ['netAmount', 'requisition/totalAmount']
+    }
+);
+
+annotate service.Requisitions with actions {
+    @Common.SideEffects : {
+        TargetEntities : ['in', 'in/approvals', 'in/purchaseOrders']
+    }
+    submit;
+    @Common.SideEffects : {
+        TargetEntities : ['in', 'in/approvals', 'in/purchaseOrders']
+    }
+    approve;
+    @Common.SideEffects : {
+        TargetEntities : ['in', 'in/approvals', 'in/purchaseOrders']
+    }
+    rejectRequisition;
+    @Common.SideEffects : {
+        TargetEntities : ['in', 'in/approvals', 'in/purchaseOrders']
+    }
+    cancel;
+    @Common.SideEffects : {
+        TargetEntities : ['in', 'in/approvals', 'in/purchaseOrders']
+    }
+    createPurchaseOrders;
 };

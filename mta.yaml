@@ -4,6 +4,7 @@ version: 1.0.0
 description: Procurement and purchase requisition management
 parameters:
   enable-parallel-deployments: true
+  deploy_mode: html5-repo
 build-parameters:
   before-all:
     - builder: custom
@@ -16,6 +17,7 @@ modules:
     path: gen/srv
     parameters:
       buildpack: nodejs_buildpack
+      memory: 512M
       readiness-health-check-type: http
       readiness-health-check-http-endpoint: /health
     build-parameters:
@@ -27,14 +29,38 @@ modules:
     requires:
       - name: procurement-auth
       - name: procurement-db
+      - name: procurement-auditlog
 
   - name: procurement-db-deployer
     type: hdb
     path: gen/db
     parameters:
       buildpack: nodejs_buildpack
+      memory: 256M
     requires:
       - name: procurement-db
+
+  - name: procurement-approuter
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: procurement-auth
+      - name: procurement-html5-runtime
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
 
   - name: procurement-requisitions
     type: html5
@@ -62,9 +88,13 @@ modules:
     type: com.sap.application.content
     path: .
     requires:
+      - name: procurement-auth
+      - name: srv-api
       - name: procurement-repo-host
         parameters:
           content-target: true
+          config:
+            HTML5Runtime_enabled: true
     build-parameters:
       build-result: gen/app
       requires:
@@ -80,6 +110,8 @@ modules:
 resources:
   - name: procurement-auth
     type: org.cloudfoundry.managed-service
+    requires:
+      - name: app-api
     parameters:
       service: xsuaa
       service-plan: application
@@ -87,6 +119,9 @@ resources:
       config:
         xsappname: sap-procurement-management-${org}-${space}
         tenant-mode: dedicated
+        oauth2-configuration:
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
 
   - name: procurement-db
     type: com.sap.xs.hdi-container
@@ -99,3 +134,15 @@ resources:
     parameters:
       service: html5-apps-repo
       service-plan: app-host
+
+  - name: procurement-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: procurement-auditlog
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: auditlog
+      service-plan: premium

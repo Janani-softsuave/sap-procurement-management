@@ -1,5 +1,5 @@
 {
-  "_version": "1.65.0",
+  "_version": "2.0.0",
   "sap.app": {
     "id": "procurement.dashboard",
     "type": "application",
@@ -83,7 +83,6 @@
     "rootView": {
       "viewName": "procurement.dashboard.view.Dashboard",
       "type": "XML",
-      "async": true,
       "id": "dashboard"
     }
   }

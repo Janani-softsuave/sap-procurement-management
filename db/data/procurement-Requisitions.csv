@@ -1,6 +1,0 @@
-ID,number,title,description,department_ID,requester,priority_code,status_code,neededBy,justification,currency_code,totalAmount,createdBy,createdAt
-a0000000-0000-4000-8000-000000000001,PR-000001,Laptops for new joiners,Equipment for the January onboarding group,IT,alice,H,SUBMITTED,2027-01-15,Four new engineers start on the same day,EUR,3270.00,alice,2026-11-20T09:15:00Z
-a0000000-0000-4000-8000-000000000002,PR-000002,Ergonomic chairs,Replace worn chairs on the second floor,OPS,alice,M,APPROVED,2027-02-10,Occupational health recommendation,EUR,2460.00,alice,2026-11-12T10:30:00Z
-a0000000-0000-4000-8000-000000000003,PR-000003,Standing desks,Standing desks for the finance team,FIN,bob,L,ORDERED,2026-12-20,Part of the wellbeing programme,EUR,1920.00,bob,2026-10-28T14:05:00Z
-a0000000-0000-4000-8000-000000000004,PR-000004,Monitors for the design team,Second monitor for each designer,IT,alice,M,REJECTED,2027-01-31,Productivity improvement,EUR,1280.00,alice,2026-11-05T08:45:00Z
-a0000000-0000-4000-8000-000000000005,PR-000005,Quarterly facility cleaning,Deep cleaning of the main office,OPS,alice,M,NEW,2027-03-01,Contract renewal for the next quarter,EUR,2200.00,alice,2026-12-01T11:20:00Z

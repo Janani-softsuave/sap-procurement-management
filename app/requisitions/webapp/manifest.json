@@ -1,5 +1,5 @@
 {
-  "_version": "1.65.0",
+  "_version": "2.0.0",
   "sap.app": {
     "id": "procurement.requisitions",
     "type": "application",
@@ -86,6 +86,15 @@
         }
       }
     },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procurement.requisitions.ext.controller.ListReportExt"
+          }
+        }
+      }
+    },
     "routing": {
       "config": {},
       "routes": [
@@ -108,6 +117,7 @@
           "options": {
             "settings": {
               "contextPath": "/Requisitions",
+              "liveMode": true,
               "variantManagement": "Page",
               "initialLoad": "Enabled",
               "navigation": {

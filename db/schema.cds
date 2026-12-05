@@ -70,6 +70,7 @@ entity CatalogItems : cuid, managed {
     vendor      : Association to Vendors;
 }
 
+@assert.unique : { number : [number] }
 entity Requisitions : cuid, managed {
     number           : String(12);
     title            : String(120);
@@ -125,6 +126,10 @@ entity ApprovalHistory : cuid, managed {
     toStatus    : String(12);
 }
 
+@assert.unique : {
+    number            : [number],
+    requisitionVendor : [requisition, vendor]
+}
 entity PurchaseOrders : cuid, managed {
     number      : String(12);
     requisition : Association to Requisitions;
@@ -144,4 +149,19 @@ entity PurchaseOrderItems : cuid {
     unit          : String(3);
     unitPrice     : Amount;
     netAmount     : Amount = quantity * unitPrice;
+}
+
+@assert.unique : { requisition : [requisition] }
+entity BudgetCommitments : cuid, managed {
+    requisition : Association to Requisitions;
+    department  : Association to Departments;
+    amount      : Amount;
+    currency    : Currency;
+    status      : String(10) default 'COMMITTED';
+    releasedAt  : Timestamp;
+}
+
+entity NumberRanges {
+    key series  : String(10);
+        current : Integer default 0;
 }

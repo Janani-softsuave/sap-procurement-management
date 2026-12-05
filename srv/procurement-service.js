@@ -6,6 +6,7 @@ module.exports = class ProcurementService extends cds.ApplicationService {
         require('./handlers/items')(this);
         require('./handlers/workflow')(this);
         require('./handlers/purchase-orders')(this);
+        require('./handlers/audit')(this);
 
         return super.init();
     }

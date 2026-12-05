@@ -12,10 +12,8 @@ annotate service.Requisitions with {
     neededBy          @title : '{i18n>NeededBy}'       @mandatory;
     justification     @title : '{i18n>Justification}'  @UI.MultiLineText;
     currency          @title : '{i18n>Currency}'       @Common.FieldControl : #ReadOnly;
-    totalAmount       @title : '{i18n>TotalAmount}'    @Measures.ISOCurrency : currency_code  @Core.Computed;
+    totalAmount       @title : '{i18n>TotalAmount}'    @Measures.Unit : currency.symbol  @Core.Computed;
     departmentName    @title : '{i18n>Department}';
-    statusText        @title : '{i18n>Status}';
-    priorityText      @title : '{i18n>Priority}';
     createdAt         @title : '{i18n>CreatedAt}';
     createdBy         @title : '{i18n>CreatedBy}';
 };
@@ -28,8 +26,8 @@ annotate service.RequisitionItems with {
     category     @title : '{i18n>Category}'     @Common.FieldControl : #ReadOnly;
     quantity     @title : '{i18n>Quantity}';
     unit         @title : '{i18n>Unit}'         @Common.FieldControl : #ReadOnly;
-    unitPrice    @title : '{i18n>UnitPrice}'    @Measures.ISOCurrency : requisition.currency_code;
-    netAmount    @title : '{i18n>NetAmount}'    @Measures.ISOCurrency : requisition.currency_code  @Core.Computed;
+    unitPrice    @title : '{i18n>UnitPrice}'    @Measures.Unit : requisition.currency.symbol;
+    netAmount    @title : '{i18n>NetAmount}'    @Measures.Unit : requisition.currency.symbol  @Core.Computed;
     vendor       @title : '{i18n>Vendor}'       @Common.FieldControl : #ReadOnly;
     deliveryDate @title : '{i18n>DeliveryDate}';
 };
@@ -50,7 +48,7 @@ annotate service.PurchaseOrders with {
     vendor      @title : '{i18n>Vendor}';
     status      @title : '{i18n>Status}';
     orderDate   @title : '{i18n>OrderDate}';
-    totalAmount @title : '{i18n>TotalAmount}' @Measures.ISOCurrency : currency_code;
+    totalAmount @title : '{i18n>TotalAmount}' @Measures.Unit : currency.symbol;
 };
 
 annotate service.Departments with {

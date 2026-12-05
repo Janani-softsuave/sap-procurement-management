@@ -21,6 +21,11 @@ const VendorStatus = Object.freeze({
     BLOCKED: 'BLOCKED'
 });
 
+const Commitment = Object.freeze({
+    COMMITTED: 'COMMITTED',
+    RELEASED: 'RELEASED'
+});
+
 const EDITABLE_STATUSES = [Status.NEW, Status.REJECTED];
 
-module.exports = { Status, Action, VendorStatus, EDITABLE_STATUSES };
+module.exports = { Status, Action, VendorStatus, Commitment, EDITABLE_STATUSES };

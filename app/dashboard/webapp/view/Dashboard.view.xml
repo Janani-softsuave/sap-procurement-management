@@ -12,17 +12,6 @@
                     <Text text="{i18n>heroSubtitle}" class="procHeroSubtitle" />
                 </VBox>
                 <HBox class="procHeroActions" alignItems="Center" wrap="Wrap">
-                    <Select
-                        id="languageSelect"
-                        class="procControl"
-                        selectedKey="{view>/language}"
-                        change=".onLanguageChange"
-                        width="9rem">
-                        <core:Item key="en" text="English" />
-                        <core:Item key="de" text="Deutsch" />
-                        <core:Item key="fr" text="Français" />
-                        <core:Item key="es" text="Español" />
-                    </Select>
                     <SegmentedButton
                         id="themeSwitch"
                         class="procControl"
@@ -47,21 +36,25 @@
                     </TileContent>
                 </GenericTile>
                 <GenericTile class="procTile procTilePending" header="{i18n>kpiPending}" subheader="{i18n>kpiPendingHint}" press=".onOpenRequisitions">
+                    <customData><core:CustomData key="status_code" value="SUBMITTED" /></customData>
                     <TileContent>
                         <NumericContent value="{pendingApproval}" icon="sap-icon://pending" valueColor="Critical" withMargin="false" />
                     </TileContent>
                 </GenericTile>
                 <GenericTile class="procTile procTileApproved" header="{i18n>kpiApproved}" subheader="{i18n>kpiApprovedHint}" press=".onOpenRequisitions">
+                    <customData><core:CustomData key="status_code" value="APPROVED" /></customData>
                     <TileContent>
                         <NumericContent value="{approved}" icon="sap-icon://accept" valueColor="Good" withMargin="false" />
                     </TileContent>
                 </GenericTile>
                 <GenericTile class="procTile procTileOrdered" header="{i18n>kpiOrdered}" subheader="{i18n>kpiOrderedHint}" press=".onOpenRequisitions">
+                    <customData><core:CustomData key="status_code" value="ORDERED" /></customData>
                     <TileContent>
                         <NumericContent value="{ordered}" icon="sap-icon://shipping-status" valueColor="Good" withMargin="false" />
                     </TileContent>
                 </GenericTile>
                 <GenericTile class="procTile procTileRejected" header="{i18n>kpiRejected}" subheader="{i18n>kpiRejectedHint}" press=".onOpenRequisitions">
+                    <customData><core:CustomData key="status_code" value="REJECTED" /></customData>
                     <TileContent>
                         <NumericContent value="{rejected}" icon="sap-icon://decline" valueColor="Error" withMargin="false" />
                     </TileContent>
@@ -69,8 +62,9 @@
                 <GenericTile class="procTile procTileValue" header="{i18n>kpiValue}" subheader="{i18n>kpiValueHint}" press=".onOpenRequisitions">
                     <TileContent>
                         <NumericContent
-                            value="{parts: [{path: 'committedValue'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.compactAmount'}"
+                            value="{parts: [{path: 'committedValue'}, {value: 'INR'}], useRawValues: true, formatter: '.formatter.compactAmount'}"
                             icon="sap-icon://money-bills"
+                            truncateValueTo="12"
                             withMargin="false" />
                     </TileContent>
                 </GenericTile>
@@ -85,14 +79,14 @@
                         noDataText="{i18n>noData}"
                         showSeparators="None"
                         backgroundDesign="Transparent">
-                        <CustomListItem class="procListItem">
+                        <CustomListItem class="procListItem" type="Active" press=".onOpenRequisitions">
                             <FlexBox alignItems="Center" justifyContent="SpaceBetween" class="procRow">
                                 <VBox>
                                     <ObjectStatus
-                                        text="{statusText}"
+                                        text="{status/name}"
                                         inverted="true"
-                                        state="{= ${criticality} === 3 ? 'Success' : ${criticality} === 2 ? 'Warning' : ${criticality} === 1 ? 'Error' : 'None'}" />
-                                    <Text text="{parts: [{path: 'amount'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.amount'}" class="procMuted" />
+                                        state="{= ${path: 'criticality', targetType: 'any'} === 3 ? 'Success' : ${path: 'criticality', targetType: 'any'} === 2 ? 'Warning' : ${path: 'criticality', targetType: 'any'} === 1 ? 'Error' : 'None'}" />
+                                    <Text text="{parts: [{path: 'amount'}, {value: 'INR'}], useRawValues: true, formatter: '.formatter.amount'}" class="procMuted" />
                                 </VBox>
                                 <ObjectNumber number="{requisitions}" emphasized="true" class="procCount" />
                             </FlexBox>
@@ -108,11 +102,12 @@
                         noDataText="{i18n>noData}"
                         showSeparators="None"
                         backgroundDesign="Transparent">
-                        <CustomListItem class="procListItem">
+                        <CustomListItem class="procListItem" type="Active" press=".onOpenRequisitions">
+                            <customData><core:CustomData key="department" value="true" /></customData>
                             <VBox class="procRow">
                                 <FlexBox justifyContent="SpaceBetween" alignItems="Center">
                                     <Text text="{name}" class="procDepartment" />
-                                    <Text text="{parts: [{path: 'committedAmount'}, {path: 'annualBudget'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.budgetRange'}" class="procMuted" />
+                                    <Text text="{parts: [{path: 'committedAmount'}, {path: 'annualBudget'}, {value: 'INR'}], useRawValues: true, formatter: '.formatter.budgetRange'}" class="procMuted" />
                                 </FlexBox>
                                 <ProgressIndicator
                                     class="procProgress"

@@ -17,6 +17,10 @@ module.exports = (srv) => {
         return item && item.requisition_ID;
     };
 
+    srv.before('DELETE', RequisitionItems, (req) => {
+        req.reject(409, 'ITEM_CHANGE_DRAFT_ONLY');
+    });
+
     srv.before('PATCH', RequisitionItems.drafts, async (req) => {
         if (!req.data.catalogItem_ID) return;
         const catalogItem = await SELECT.one.from(db.CatalogItems).where({ ID: req.data.catalogItem_ID });

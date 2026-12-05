@@ -31,7 +31,8 @@
 }
 
 .procControl {
-    background: rgba(255, 255, 255, 0.92);
+    background: var(--sapField_Background);
+    color: var(--sapField_TextColor);
     border-radius: 0.5rem;
 }
 

@@ -17,9 +17,7 @@ service ProcurementService {
     @cds.redirection.target
     entity Requisitions as projection on db.Requisitions {
         *,
-        department.name as departmentName : String,
-        status.name     as statusText     : String,
-        priority.name   as priorityText   : String
+        department.name as departmentName : String
     } actions {
         action submit()                          returns Requisitions;
         action approve(comment : String(500))    returns Requisitions;
@@ -28,19 +26,36 @@ service ProcurementService {
         action createPurchaseOrders()            returns Requisitions;
     };
 
-    @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
+    @restrict : [
+        { grant : ['READ', 'CREATE', 'UPDATE', 'DELETE'], to : 'Requester', where : 'requisition.createdBy = $user' },
+        { grant : 'READ', to : ['Manager', 'Procurement'] },
+        { grant : '*', to : 'Admin' }
+    ]
     entity RequisitionItems as projection on db.RequisitionItems;
 
     @readonly
-    @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
-    entity ApprovalHistory as projection on db.ApprovalHistory;
+    @restrict : [
+        { grant : 'READ', to : 'Requester', where : 'requisition.createdBy = $user' },
+        { grant : 'READ', to : ['Manager', 'Procurement', 'Admin'] }
+    ]
+    entity ApprovalHistory as projection on db.ApprovalHistory {
+        *,
+        fromState : Association to RequisitionStatuses on fromState.code = fromStatus,
+        toState   : Association to RequisitionStatuses on toState.code   = toStatus
+    };
 
     @readonly
-    @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
+    @restrict : [
+        { grant : 'READ', to : 'Requester', where : 'requisition.createdBy = $user' },
+        { grant : 'READ', to : ['Manager', 'Procurement', 'Admin'] }
+    ]
     entity PurchaseOrders as projection on db.PurchaseOrders;
 
     @readonly
-    @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
+    @restrict : [
+        { grant : 'READ', to : 'Requester', where : 'purchaseOrder.requisition.createdBy = $user' },
+        { grant : 'READ', to : ['Manager', 'Procurement', 'Admin'] }
+    ]
     entity PurchaseOrderItems as projection on db.PurchaseOrderItems;
 
     @restrict : [
@@ -95,12 +110,11 @@ service ProcurementService {
     @readonly
     @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
     entity RequisitionsByStatus as select from db.Requisitions {
-        key status.code as status : String(12),
-        status.name as statusText : String,
+        key status,
         status.criticality as criticality : Integer,
         count(*) as requisitions : Integer,
         sum(totalAmount) as amount : Decimal(15, 2)
-    } group by status.code, status.name, status.criticality;
+    } group by status.code, status.criticality;
 
     @readonly
     @requires : ['Requester', 'Manager', 'Procurement', 'Admin']
@@ -114,3 +128,7 @@ service ProcurementService {
         currency
     };
 }
+
+annotate ProcurementService.Departments with {
+    committedAmount @readonly;
+};

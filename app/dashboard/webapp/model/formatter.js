@@ -1,11 +1,9 @@
-sap.ui.define([
-    "sap/base/i18n/Localization"
-], function (Localization) {
+sap.ui.define([], function () {
     "use strict";
 
-    const DEFAULT_CURRENCY = "EUR";
+    const DEFAULT_CURRENCY = "INR";
 
-    const locale = () => Localization.getLanguageTag().toString();
+    const LOCALE = "en-IN";
 
     const toNumber = (value) => {
         const parsed = Number(value);
@@ -13,20 +11,22 @@ sap.ui.define([
     };
 
     const amount = (value, currency) =>
-        new Intl.NumberFormat(locale(), {
+        new Intl.NumberFormat(LOCALE, {
             style: "currency",
             currency: currency || DEFAULT_CURRENCY,
             maximumFractionDigits: 0
         }).format(toNumber(value));
 
-    const compactAmount = (value) =>
-        new Intl.NumberFormat(locale(), {
+    const compactAmount = (value, currency) =>
+        new Intl.NumberFormat(LOCALE, {
+            style: "currency",
+            currency: currency || DEFAULT_CURRENCY,
             notation: "compact",
             maximumFractionDigits: 1
         }).format(toNumber(value));
 
     const percent = (value) =>
-        new Intl.NumberFormat(locale(), {
+        new Intl.NumberFormat(LOCALE, {
             style: "percent",
             maximumFractionDigits: 0
         }).format(toNumber(value) / 100);
