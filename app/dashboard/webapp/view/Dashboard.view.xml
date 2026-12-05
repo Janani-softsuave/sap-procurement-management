@@ -69,7 +69,7 @@
                 <GenericTile class="procTile procTileValue" header="{i18n>kpiValue}" subheader="{i18n>kpiValueHint}" press=".onOpenRequisitions">
                     <TileContent>
                         <NumericContent
-                            value="{path: 'committedValue', formatter: '.formatter.compactAmount'}"
+                            value="{parts: [{path: 'committedValue'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.compactAmount'}"
                             icon="sap-icon://money-bills"
                             withMargin="false" />
                     </TileContent>
@@ -92,7 +92,7 @@
                                         text="{statusText}"
                                         inverted="true"
                                         state="{= ${criticality} === 3 ? 'Success' : ${criticality} === 2 ? 'Warning' : ${criticality} === 1 ? 'Error' : 'None'}" />
-                                    <Text text="{path: 'amount', formatter: '.formatter.amount'}" class="procMuted" />
+                                    <Text text="{parts: [{path: 'amount'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.amount'}" class="procMuted" />
                                 </VBox>
                                 <ObjectNumber number="{requisitions}" emphasized="true" class="procCount" />
                             </FlexBox>
@@ -112,12 +112,12 @@
                             <VBox class="procRow">
                                 <FlexBox justifyContent="SpaceBetween" alignItems="Center">
                                     <Text text="{name}" class="procDepartment" />
-                                    <Text text="{path: 'committedAmount', formatter: '.formatter.amount'} / {path: 'annualBudget', formatter: '.formatter.amount'}" class="procMuted" />
+                                    <Text text="{parts: [{path: 'committedAmount'}, {path: 'annualBudget'}, {value: 'EUR'}], useRawValues: true, formatter: '.formatter.budgetRange'}" class="procMuted" />
                                 </FlexBox>
                                 <ProgressIndicator
                                     class="procProgress"
                                     percentValue="{utilization}"
-                                    displayValue="{path: 'utilization', formatter: '.formatter.percent'}"
+                                    displayValue="{parts: [{path: 'utilization'}, {value: '%'}], useRawValues: true, formatter: '.formatter.percent'}"
                                     showValue="true"
                                     state="{= ${utilization} > 85 ? 'Error' : ${utilization} > 60 ? 'Warning' : 'Success'}" />
                             </VBox>

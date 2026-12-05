@@ -207,7 +207,7 @@ annotate service.RequisitionItems with @(
 annotate service.RequisitionItems with {
     catalogItem @(
         Common.Text            : catalogItem.description,
-        Common.TextArrangement : #TextFirst,
+        Common.TextArrangement : #TextOnly,
         Common.ValueList       : {
             $Type          : 'Common.ValueListType',
             CollectionPath : 'CatalogItems',
