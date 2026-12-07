@@ -26,5 +26,12 @@ sap.ui.define([], function () {
         return parameters ? `#Requisition-manage?${parameters}` : "#Requisition-manage";
     };
 
-    return { requisitionsUrl, semanticHash };
+    const logoutUrl = (pathname) => {
+        const deployed = [DEPLOYED_DASHBOARD, DEPLOYED_REQUISITIONS].map((name) => pathname.indexOf(name)).filter((index) => index >= 0);
+        if (deployed.length) return `${pathname.slice(0, Math.min(...deployed))}logout`;
+        if (pathname.includes(LOCAL_DASHBOARD) || pathname.includes(LOCAL_REQUISITIONS)) return "/logout";
+        return null;
+    };
+
+    return { requisitionsUrl, semanticHash, logoutUrl, userUrl: "/odata/v4/procurement/me()" };
 });

@@ -30,6 +30,20 @@
     gap: 0.75rem;
 }
 
+.procUser {
+    text-align: right;
+}
+
+.procUserName {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.procUserRoles {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.75rem;
+}
+
 .procControl {
     background: var(--sapField_Background);
     color: var(--sapField_TextColor);

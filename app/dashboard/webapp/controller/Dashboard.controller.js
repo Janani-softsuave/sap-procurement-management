@@ -15,9 +15,26 @@ sap.ui.define([
             const stored = preferences.read();
             const theme = stored.theme || Theming.getTheme();
 
-            this.getView().setModel(new JSONModel({ theme: theme }), "view");
+            const logoutUrl = navigation.logoutUrl(window.location.pathname);
+            const view = new JSONModel({ theme: theme, user: "", roles: "", canLogout: logoutUrl !== null });
+            this.getView().setModel(view, "view");
+            this.loadUser(view);
 
             if (stored.theme) Theming.setTheme(stored.theme);
+        },
+
+        loadUser: function (view) {
+            fetch(navigation.userUrl, { credentials: "same-origin", headers: { Accept: "application/json" } })
+                .then((response) => (response.ok ? response.json() : null))
+                .then((user) => {
+                    if (user) view.setData({ ...view.getData(), user: user.id, roles: (user.roles || []).join(", ") });
+                })
+                .catch(() => {});
+        },
+
+        onLogout: function () {
+            const target = navigation.logoutUrl(window.location.pathname);
+            if (target) window.location.assign(target);
         },
 
         onThemeChange: function (event) {

@@ -17,7 +17,11 @@ service ProcurementService {
     @cds.redirection.target
     entity Requisitions as projection on db.Requisitions {
         *,
-        department.name as departmentName : String
+        department.name as departmentName : String,
+        virtual null as maySubmit  : Boolean,
+        virtual null as mayApprove : Boolean,
+        virtual null as mayOrder   : Boolean,
+        virtual null as mayCancel  : Boolean
     } actions {
         action submit()                          returns Requisitions;
         action approve(comment : String(500))    returns Requisitions;
@@ -127,6 +131,14 @@ service ProcurementService {
         utilization,
         currency
     };
+
+    type CurrentUser {
+        id    : String;
+        roles : many String;
+    }
+
+    @requires : 'authenticated-user'
+    function me() returns CurrentUser;
 }
 
 annotate ProcurementService.Departments with {

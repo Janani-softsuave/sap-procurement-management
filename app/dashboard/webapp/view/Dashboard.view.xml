@@ -12,6 +12,10 @@
                     <Text text="{i18n>heroSubtitle}" class="procHeroSubtitle" />
                 </VBox>
                 <HBox class="procHeroActions" alignItems="Center" wrap="Wrap">
+                    <VBox class="procUser" visible="{= !!${view>/user}}">
+                        <Text text="{view>/user}" class="procUserName" />
+                        <Text text="{view>/roles}" class="procUserRoles" />
+                    </VBox>
                     <SegmentedButton
                         id="themeSwitch"
                         class="procControl"
@@ -23,6 +27,14 @@
                             <SegmentedButtonItem key="sap_horizon_hcw" icon="sap-icon://accessibility" tooltip="{i18n>themeContrast}" />
                         </items>
                     </SegmentedButton>
+                    <Button
+                        id="logoutButton"
+                        class="procControl"
+                        icon="sap-icon://log"
+                        text="{i18n>logout}"
+                        tooltip="{i18n>logoutTooltip}"
+                        visible="{view>/canLogout}"
+                        press=".onLogout" />
                 </HBox>
             </FlexBox>
 

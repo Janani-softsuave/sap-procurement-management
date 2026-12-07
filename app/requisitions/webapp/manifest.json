@@ -153,6 +153,14 @@
                     "type": "ResponsiveTable",
                     "selectionMode": "None",
                     "condensedTableLayout": true
+                  },
+                  "actions": {
+                    "Logout": {
+                      "press": "procurement.requisitions.ext.Session.logout",
+                      "text": "{i18n>logout}",
+                      "enabled": true,
+                      "requiresSelection": false
+                    }
                   }
                 }
               }

@@ -76,11 +76,11 @@ annotate service.Requisitions with @(
     },
 
     UI.Identification : [
-        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.submit',               Label : '{i18n>Submit}',               Criticality : #Positive },
-        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.approve',              Label : '{i18n>Approve}',              Criticality : #Positive },
-        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.rejectRequisition',    Label : '{i18n>Reject}',               Criticality : #Negative },
-        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.createPurchaseOrders', Label : '{i18n>CreatePurchaseOrders}', Criticality : #Positive },
-        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.cancel',               Label : '{i18n>Cancel}',               Criticality : #Negative }
+        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.submit', ![@UI.Hidden] : (not maySubmit),               Label : '{i18n>Submit}',               Criticality : #Positive },
+        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.approve', ![@UI.Hidden] : (not mayApprove),              Label : '{i18n>Approve}',              Criticality : #Positive },
+        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.rejectRequisition', ![@UI.Hidden] : (not mayApprove),    Label : '{i18n>Reject}',               Criticality : #Negative },
+        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.createPurchaseOrders', ![@UI.Hidden] : (not mayOrder), Label : '{i18n>CreatePurchaseOrders}', Criticality : #Positive },
+        { $Type : 'UI.DataFieldForAction', Action : 'ProcurementService.cancel', ![@UI.Hidden] : (not mayCancel),               Label : '{i18n>Cancel}',               Criticality : #Negative }
     ],
 
     UI.DataPoint #Status : {
