@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests and CDS build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run backend tests
+        run: npm test
+      - name: Build the CAP project for production
+        run: npx cds build --production
+
+  frontend:
+    name: Frontend lint and build (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - requisitions
+          - dashboard
+    defaults:
+      run:
+        working-directory: app/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - name: Lint with the UI5 linter
+        run: npm run lint
+      - name: Build the application
+        run: npm run build
+
+  mta:
+    name: MTA build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs:
+      - backend
+      - frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the MTA build tool
+        run: npm install --global mbt
+      - name: Check that the MTA build tool is installed
+        run: mbt --version
+      - name: Build the MTA archive
+        run: mbt build --mtar sap-procurement-management.mtar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mta-archive
+          path: mta_archives/sap-procurement-management.mtar
+          if-no-files-found: error
+          retention-days: 7

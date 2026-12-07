@@ -13,3 +13,5 @@ mta_archives/
 @cds-models/
 coverage/
 .DS_Store
+dist/
+scripts/*.local.json

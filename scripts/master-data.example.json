@@ -1,0 +1,67 @@
+{
+  "departments": [
+    {
+      "ID": "IT",
+      "name": "Information Technology",
+      "costCenter": "CC1000",
+      "manager": "REPLACE_WITH_MANAGER_LOGIN",
+      "annualBudget": 250000,
+      "currency_code": "INR"
+    },
+    {
+      "ID": "OPS",
+      "name": "Operations",
+      "costCenter": "CC2000",
+      "manager": "REPLACE_WITH_MANAGER_LOGIN",
+      "annualBudget": 180000,
+      "currency_code": "INR"
+    }
+  ],
+  "vendors": [
+    {
+      "vendorNumber": "V1001",
+      "name": "Northwind Technology GmbH",
+      "country_code": "DE",
+      "email": "orders@northwind.example",
+      "phone": "+49 30 5550100",
+      "paymentTerms": "Net 30"
+    },
+    {
+      "vendorNumber": "V1002",
+      "name": "Contoso Office Supplies",
+      "country_code": "DE",
+      "email": "sales@contoso.example",
+      "phone": "+49 40 5550200",
+      "paymentTerms": "Net 45"
+    }
+  ],
+  "catalogItems": [
+    {
+      "itemNumber": "MAT-1001",
+      "description": "Business Laptop 14 inch",
+      "category_code": "IT",
+      "unit": "EA",
+      "unitPrice": 1450,
+      "currency_code": "INR",
+      "vendor": "V1001"
+    },
+    {
+      "itemNumber": "MAT-1002",
+      "description": "27 inch Monitor",
+      "category_code": "IT",
+      "unit": "EA",
+      "unitPrice": 320,
+      "currency_code": "INR",
+      "vendor": "V1001"
+    },
+    {
+      "itemNumber": "MAT-2001",
+      "description": "Ergonomic Office Chair",
+      "category_code": "OFFICE",
+      "unit": "EA",
+      "unitPrice": 410,
+      "currency_code": "INR",
+      "vendor": "V1002"
+    }
+  ]
+}

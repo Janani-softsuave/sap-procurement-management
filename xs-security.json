@@ -1,0 +1,23 @@
+{
+  "xsappname": "sap-procurement-management",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    { "name": "$XSAPPNAME.Requester", "description": "Create and manage own requisitions" },
+    { "name": "$XSAPPNAME.Manager", "description": "Approve or reject requisitions" },
+    { "name": "$XSAPPNAME.Procurement", "description": "Create purchase orders and maintain master data" },
+    { "name": "$XSAPPNAME.Admin", "description": "Administer all procurement data" }
+  ],
+  "attributes": [],
+  "role-templates": [
+    { "name": "Requester", "description": "Requester", "scope-references": ["$XSAPPNAME.Requester"] },
+    { "name": "Manager", "description": "Manager", "scope-references": ["$XSAPPNAME.Manager"] },
+    { "name": "Procurement", "description": "Procurement", "scope-references": ["$XSAPPNAME.Procurement"] },
+    { "name": "Admin", "description": "Administrator", "scope-references": ["$XSAPPNAME.Admin"] }
+  ],
+  "role-collections": [
+    { "name": "Procurement Requester", "description": "Raise purchase requisitions", "role-template-references": ["$XSAPPNAME.Requester"] },
+    { "name": "Procurement Manager", "description": "Approve purchase requisitions", "role-template-references": ["$XSAPPNAME.Requester", "$XSAPPNAME.Manager"] },
+    { "name": "Procurement Buyer", "description": "Create purchase orders", "role-template-references": ["$XSAPPNAME.Procurement"] },
+    { "name": "Procurement Administrator", "description": "Full access", "role-template-references": ["$XSAPPNAME.Admin"] }
+  ]
+}

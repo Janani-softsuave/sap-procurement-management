@@ -1,0 +1,4 @@
+code,name,descr,criticality
+ACTIVE,Active,Approved for ordering,3
+ONHOLD,On Hold,Temporarily suspended,2
+BLOCKED,Blocked,Not allowed for ordering,1

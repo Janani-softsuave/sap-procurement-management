@@ -1,0 +1,202 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "procurement.requisitions",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.18.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/procurement/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "Requisition-manage": {
+          "semanticObject": "Requisition",
+          "action": "manage",
+          "title": "{{appTitle}}",
+          "subTitle": "{{appSubTitle}}",
+          "icon": "sap-icon://cart-approval",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://cart-approval",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "procurement.requisitions.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procurement.requisitions.ext.controller.ListReportExt"
+          }
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "RequisitionsList",
+          "target": "RequisitionsList"
+        },
+        {
+          "pattern": "Requisitions({key}):?query:",
+          "name": "RequisitionsObjectPage",
+          "target": "RequisitionsObjectPage"
+        }
+      ],
+      "targets": {
+        "RequisitionsList": {
+          "type": "Component",
+          "id": "RequisitionsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "liveMode": true,
+              "variantManagement": "Page",
+              "initialLoad": "Enabled",
+              "navigation": {
+                "Requisitions": {
+                  "detail": {
+                    "route": "RequisitionsObjectPage"
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "all",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#All"
+                  },
+                  {
+                    "key": "pending",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Pending"
+                  },
+                  {
+                    "key": "approved",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Approved"
+                  },
+                  {
+                    "key": "ordered",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Ordered"
+                  }
+                ]
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "condensedTableLayout": true
+                  },
+                  "actions": {
+                    "Logout": {
+                      "press": "procurement.requisitions.ext.Session.logout",
+                      "text": "{i18n>logout}",
+                      "enabled": true,
+                      "requiresSelection": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequisitionsObjectPage": {
+          "type": "Component",
+          "id": "RequisitionsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "editableHeaderContent": false,
+              "controlConfiguration": {
+                "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "creationMode": {
+                      "name": "Inline",
+                      "createAtEnd": true
+                    },
+                    "quickVariantSelection": {
+                      "showCounts": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

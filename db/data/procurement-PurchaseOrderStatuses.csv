@@ -1,0 +1,4 @@
+code,name,descr,criticality
+OPEN,Open,Sent to the vendor,2
+DELIVERED,Delivered,Goods received,3
+CLOSED,Closed,Invoice settled,3

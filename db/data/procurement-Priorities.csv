@@ -1,0 +1,4 @@
+code,name,descr,criticality
+L,Low,Routine request,3
+M,Medium,Standard request,2
+H,High,Urgent request,1
